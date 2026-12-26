@@ -1,155 +1,334 @@
 
-  # - entity: sensor.ble_xiaomi_corridor_temperature
-  # - entity: sensor.ble_xiaomi_bain_temperature
-  # - entity: sensor.ble_xiaomi_chambre_temperature
-  # - entity: sensor.ble_xiaomi_bureau_temperature
-  # - entity: sensor.ble_xiaomi_salon_temperature
-  # - entity: sensor.ble_xiaomi_reduit_temperature
-  # - entity: sensor.indoor_temperature
-  # - entity: sensor.ble_xiaomi_terrasse_temperature
-  # - entity: sensor.outdoor_temperature
-  # - entity: sensor.meteoswiss_temperature
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+    duration: 33s
+    interval: 100ms #161ms #1100ms
+    window:   99ms #160ms #1090ms       
+
+  on_ble_service_data_advertise:
+
+      - mac_address: 38:1F:8D:DD:74:49 #TH05- DD7449 - capteur 1
+        service_uuid: FCD2
+        then:
+          - lambda: |-          
+              ESP_LOGD("ble_adv", "ble data: %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x ", x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15],x[16]);
+              int16_t temp_int = ((((x[6] & 0xff) | (x[7] & 0xff) << 8)));
+              float temp = temp_int/100.0;  
+              float hum = ((((x[9] & 0xff) | (x[10] & 0xff) << 8)))/100.0;
+              float volt = ((((x[12] & 0xff) | (x[13] & 0xff) << 8)))/1000.0;
+              //ESP_LOGD("ble_TH05", "temp %.2f hum %.2f volt %.3f",temp,hum,volt);
+              if(x[5]==0x02&&x[8]==0x03&&x[11]==0x0C&&temp>(-20)&&temp<100&&hum>0&&hum<101&&volt>0&&volt<4)
+              {              
+              id(TH05_temperature_1).publish_state(temp);      
+              id(TH05_humidity_1).publish_state(hum);      
+              id(TH05_volt_1).publish_state(volt);
+              }
+
+      - mac_address: 34:EC:B6:63:EB:80 #TH05- 63EB80 - capteur 2
+        service_uuid: FCD2
+        then:
+          - lambda: |-          
+              ESP_LOGD("ble_adv", "ble data: %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x ", x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15],x[16]);
+              int16_t temp_int = ((((x[6] & 0xff) | (x[7] & 0xff) << 8)));
+              float temp = temp_int/100.0;  
+              float hum = ((((x[9] & 0xff) | (x[10] & 0xff) << 8)))/100.0;
+              float volt = ((((x[12] & 0xff) | (x[13] & 0xff) << 8)))/1000.0;
+              //ESP_LOGD("ble_TH05", "temp %.2f hum %.2f volt %.3f",temp,hum,volt);
+              if(x[5]==0x02&&x[8]==0x03&&x[11]==0x0C&&temp>(-20)&&temp<100&&hum>0&&hum<101&&volt>0&&volt<4)
+              {              
+              id(TH05_temperature_2).publish_state(temp);      
+              id(TH05_humidity_2).publish_state(hum);      
+              id(TH05_volt_2).publish_state(volt);
+              }           
+              
+      - mac_address: 40:B7:FC:17:E5:A5 #TH05- 17E5A5 - capteur 3
+        service_uuid: FCD2
+        then:
+          - lambda: |-          
+              ESP_LOGD("ble_adv", "ble data: %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x ", x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15],x[16]);
+              int16_t temp_int = ((((x[6] & 0xff) | (x[7] & 0xff) << 8)));
+              float temp = temp_int/100.0;  
+              float hum = ((((x[9] & 0xff) | (x[10] & 0xff) << 8)))/100.0;
+              float volt = ((((x[12] & 0xff) | (x[13] & 0xff) << 8)))/1000.0;
+              //ESP_LOGD("ble_TH05", "temp %.2f hum %.2f volt %.3f",temp,hum,volt);
+              if(x[5]==0x02&&x[8]==0x03&&x[11]==0x0C&&temp>(-20)&&temp<100&&hum>0&&hum<101&&volt>0&&volt<4)
+              {              
+              id(TH05_temperature_3).publish_state(temp);      
+              id(TH05_humidity_3).publish_state(hum);      
+              id(TH05_volt_3).publish_state(volt);
+              }            
+              
+      - mac_address: 34:EC:B6:63:D9:FE #TH05- 63EB80 - capteur 4
+        service_uuid: FCD2
+        then:
+          - lambda: |-          
+              ESP_LOGD("ble_adv", "ble data: %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x ", x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15],x[16]);
+              int16_t temp_int = ((((x[6] & 0xff) | (x[7] & 0xff) << 8)));
+              float temp = temp_int/100.0;  
+              float hum = ((((x[9] & 0xff) | (x[10] & 0xff) << 8)))/100.0;
+              float volt = ((((x[12] & 0xff) | (x[13] & 0xff) << 8)))/1000.0;
+              //ESP_LOGD("ble_TH05", "temp %.2f hum %.2f volt %.3f",temp,hum,volt);
+              if(x[5]==0x02&&x[8]==0x03&&x[11]==0x0C&&temp>(-20)&&temp<100&&hum>0&&hum<101&&volt>0&&volt<4)
+              {              
+              id(TH05_temperature_4).publish_state(temp);      
+              id(TH05_humidity_4).publish_state(hum);      
+              id(TH05_volt_4).publish_state(volt);
+              }       
+              
+      - mac_address: 34:EC:B6:63:EB:88 #TH05- 63EB88 - capteur 5
+        service_uuid: FCD2
+        then:
+          - lambda: |-          
+              ESP_LOGD("ble_adv", "ble data: %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x ", x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15],x[16]);
+              int16_t temp_int = ((((x[6] & 0xff) | (x[7] & 0xff) << 8)));
+              float temp = temp_int/100.0;  
+              float hum = ((((x[9] & 0xff) | (x[10] & 0xff) << 8)))/100.0;
+              float volt = ((((x[12] & 0xff) | (x[13] & 0xff) << 8)))/1000.0;
+              //ESP_LOGD("ble_TH05", "temp %.2f hum %.2f volt %.3f",temp,hum,volt);
+              if(x[5]==0x02&&x[8]==0x03&&x[11]==0x0C&&temp>(-20)&&temp<100&&hum>0&&hum<101&&volt>0&&volt<4)
+              {              
+              id(TH05_temperature_5).publish_state(temp);      
+              id(TH05_humidity_5).publish_state(hum);      
+              id(TH05_volt_5).publish_state(volt);
+              }       
 
 sensor:
-  - platform: homeassistant
-    name: "Office temperature sensor from hassio"
-    entity_id: sensor.ble_xiaomi_bureau_temperature
-    id: office_temperature_sensor
 
-  - platform: homeassistant
-    name: "Living room temperature sensor from hassio"
-    entity_id: sensor.ble_xiaomi_salon_temperature
-    id: living_room_temperature_sensor
+# ------------------------------ capteur TH05 1 -------------------------------------
+# - platform: ble_rssi
+#   mac_address: '38:1F:8D:DD:74:49'
+#   name: "rssi TH05 1"
+#   filters:
+#     - filter_out: nan   # <-- Processing will stop here on unknown values.
+#     - median:
+#         window_size: 10 
 
-  - platform: homeassistant
-    name: "Bedroom temperature sensor from hassio"
-    entity_id: sensor.ble_xiaomi_chambre_temperature
-    id: bedroom_temperature_sensor
+- platform: template
+  name: "TH05 1 humidity"
+  unit_of_measurement: '%'
+  accuracy_decimals: 0
+  device_class: "humidity"
+  state_class: "measurement"    
+  id: TH05_humidity_1
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+    #- delta: 0.05        
 
-  - platform: homeassistant
-    name: "Bathroom temperature sensor from hassio"
-    entity_id: sensor.ble_xiaomi_bain_temperature
-    id: bathroom_temperature_sensor
+- platform: template          
+  name: "TH05 1 temperature"
+  unit_of_measurement: °C
+  accuracy_decimals: 1
+  device_class: "temperature"
+  state_class: "measurement"      
+  id: TH05_temperature_1
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+   # - delta: 0.05
+ 
+- platform: template
+  name: "TH05 1 volt"
+  accuracy_decimals: 3
+  unit_of_measurement: V
+  device_class: "voltage"
+  state_class: "measurement"    
+  id: TH05_volt_1
+  # filters:
+  #   - median:
+  #       window_size: 7 
+  #       send_every: 6
 
-  - platform: homeassistant
-    name: "Corridor temperature sensor from hassio"
-    entity_id: sensor.ble_xiaomi_corridor_temperature
-    id: corridor_temperature_sensor
+# ------------------------------ capteur TH05 2 -------------------------------------
+# - platform: ble_rssi
+#   mac_address: '34:EC:B6:63:EB:80'
+#   name: "rssi TH05 2"
+#   filters:
+#     - filter_out: nan   # <-- Processing will stop here on unknown values.
+#     - median:
+#         window_size: 10 
 
-  - platform: homeassistant
-    name: "Storage temperature sensor from hassio"
-    entity_id: sensor.ble_xiaomi_reduit_temperature
-    id: reduit_temperature_sensor
+- platform: template
+  name: "TH05 2 humidity"
+  unit_of_measurement: '%'
+  accuracy_decimals: 0
+  device_class: "humidity"
+  state_class: "measurement"    
+  id: TH05_humidity_2
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+    #- delta: 0.05        
 
-  # - platform: homeassistant
-    # name: "Indoor temperature sensor from hassio"
-    # entity_id: sensor.indoor_temperature
-    # id: indoor_temperature_sensor
+- platform: template          
+  name: "TH05 2 temperature"
+  unit_of_measurement: °C
+  accuracy_decimals: 1
+  device_class: "temperature"
+  state_class: "measurement"      
+  id: TH05_temperature_2
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+   # - delta: 0.05
+ 
+- platform: template
+  name: "TH05 2 volt"
+  accuracy_decimals: 3
+  unit_of_measurement: V
+  device_class: "voltage"
+  state_class: "measurement"    
+  id: TH05_volt_2
+  # filters:
+  #   - median:
+  #       window_size: 7 
+  #       send_every: 6
+
+# ------------------------------ capteur TH05 3 -------------------------------------
+# - platform: ble_rssi
+#   mac_address: '40:B7:FC:17:E5:A5'
+#   name: "rssi TH05 3"
+#   filters:
+#     - filter_out: nan   # <-- Processing will stop here on unknown values.
+#     - median:
+#         window_size: 10 
+
+- platform: template
+  name: "TH05 3 humidity"
+  unit_of_measurement: '%'
+  accuracy_decimals: 0
+  device_class: "humidity"
+  state_class: "measurement"    
+  id: TH05_humidity_3
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+    #- delta: 0.05        
+
+- platform: template          
+  name: "TH05 3 temperature"
+  unit_of_measurement: °C
+  accuracy_decimals: 1
+  device_class: "temperature"
+  state_class: "measurement"      
+  id: TH05_temperature_3
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+   # - delta: 0.05
+ 
+- platform: template
+  name: "TH05 3 volt"
+  accuracy_decimals: 3
+  unit_of_measurement: V
+  device_class: "voltage"
+  state_class: "measurement"    
+  id: TH05_volt_3
+  # filters:
+  #   - median:
+  #       window_size: 7 
+  #       send_every: 6
+
+# ------------------------------ capteur TH05 4 -------------------------------------
+# - platform: ble_rssi
+#   mac_address: '34:EC:B6:63:D9:FE'
+#   name: "rssi TH05 4"
+#   filters:
+#     - filter_out: nan   # <-- Processing will stop here on unknown values.
+#     - median:
+#         window_size: 10 
+
+- platform: template
+  name: "TH05 4 humidity"
+  unit_of_measurement: '%'
+  accuracy_decimals: 0
+  device_class: "humidity"
+  state_class: "measurement"    
+  id: TH05_humidity_4
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+    #- delta: 0.05        
+
+- platform: template          
+  name: "TH05 4 temperature"
+  unit_of_measurement: °C
+  accuracy_decimals: 1
+  device_class: "temperature"
+  state_class: "measurement"      
+  id: TH05_temperature_4
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+   # - delta: 0.05
+ 
+- platform: template
+  name: "TH05 4 volt"
+  accuracy_decimals: 3
+  unit_of_measurement: V
+  device_class: "voltage"
+  state_class: "measurement"    
+  id: TH05_volt_4
+  # filters:
+  #   - median:
+  #       window_size: 7 
+  #       send_every: 6
 
 
-# sensor:
-  # - platform: homeassistant
-    # name: "Office temperature sensor from hassio"
-    # entity_id: sensor.bureau_temperature
-    # id: office_temperature_sensor
+# ------------------------------ capteur TH05 5 -------------------------------------
+# - platform: ble_rssi
+#   mac_address: '34:EC:B6:63:EB:80'
+#   name: "rssi TH05 5"
+#   filters:
+#     - filter_out: nan   # <-- Processing will stop here on unknown values.
+#     - median:
+#         window_size: 10 
 
-  # - platform: homeassistant
-    # name: "Living room temperature sensor from hassio"
-    # entity_id: sensor.salon_temperature
-    # id: living_room_temperature_sensor
+- platform: template
+  name: "TH05 5 humidity"
+  unit_of_measurement: '%'
+  accuracy_decimals: 0
+  device_class: "humidity"
+  state_class: "measurement"    
+  id: TH05_humidity_5
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+    #- delta: 0.05        
 
-  # - platform: homeassistant
-    # name: "Bedroom temperature sensor from hassio"
-    # entity_id: sensor.chambre_temperature
-    # id: bedroom_temperature_sensor
-
-  # - platform: homeassistant
-    # name: "Bathroom temperature sensor from hassio"
-    # entity_id: sensor.bain_temperature
-    # id: bathroom_temperature_sensor
-
-  # - platform: homeassistant
-    # name: "Corridor temperature sensor from hassio"
-    # entity_id: sensor.corridor_temperature
-    # id: corridor_temperature_sensor
-
-  # - platform: homeassistant
-    # name: "Storage temperature sensor from hassio"
-    # entity_id: sensor.reduit_temperature
-    # id: reduit_temperature_sensor
-
-  # - platform: homeassistant
-    # name: "Indoor temperature sensor from hassio"
-    # entity_id: sensor.indoor_temperature
-    # id: indoor_temperature_sensor
-
-
-###### Other temperature sensor sample #######
-
-  # - platform: dht
-    # model : DHT22
-    # pin: GPIO25
-    # temperature:
-      # name: "Switch Temperature"
-      # id: switch_fan_controller_temperature
-    # humidity:
-      # name: "Switch Humidity"
-      # id: switch_fan_controller_humidity
-    # update_interval: 30s
+- platform: template          
+  name: "TH05 5 temperature"
+  unit_of_measurement: °C
+  accuracy_decimals: 1
+  device_class: "temperature"
+  state_class: "measurement"      
+  id: TH05_temperature_5
+  # filters:
+  #   - median:
+  #       window_size: 7
+  #       send_every: 6
+   # - delta: 0.05
+ 
+- platform: template
+  name: "TH05 5 volt"
+  accuracy_decimals: 3
+  unit_of_measurement: V
+  device_class: "voltage"
+  state_class: "measurement"    
+  id: TH05_volt_5
+  # filters:
+  #   - median:
+  #       window_size: 7 
+  #       send_every: 6
 
 
-
-  # - platform: xiaomi_lywsdcgq
-    # mac_address: 58:2D:34:37:F1:10
-    # temperature:
-      # name: "Corridor Temperature"
-      # id: xiaomi_corridor_temperature
-    # humidity:
-      # name: "Corridor Humidity"
-      # id: xiaomi_corridor_humidity
-    # battery_level:
-      # name: "Corridor Xiaomi LYWSDCGQ Battery Level"
-      # id: xiaomi_corridor_battery_level
-
-
-  # BLE Sensors with eInk display. These sensors need to be paired with the xiami app
-  # and then the tokens need to extrated e.g. with https://github.com/piotrmachowski/xiaomi-cloud-tokens-extractor
-  # - platform: xiaomi_xmwsdj04mmc
-  #   mac_address: 8C:F6:81:9B:5B:14
-  #   bindkey: "98bf79a857b8a3b3e70cfb043d431e79"
-  #   temperature:
-  #     name: "Bad EG Temperatur"
-  #     id: bad_eg_temperatur
-  #   humidity:
-  #     name: "Bad EG Luftfeuchtigkeit"
-  #     id: bad_eg_luftfeuchtigkeit
-  #   battery_level:
-  #     name: "Bad EG Batterie Level"
-  #     id: bad_eg_batterie_level
-
-
-
-# Connect 1-Wire bus with DS18B20 temperature sensors
-
-# dallas:
-  # - pin: GPI22
-    # update_interval: 15s
-
-# sensor:
-  # - platform: dallas
-    # address: 0x8b031760522cff28
-    # name: "301_Heizkreis-WC-Vorlauf"
-    # id: WC_Vorlauf
-    # resolution: 12
-    # accuracy_decimals: 2
-    # filters:
-      # - offset: 0.0
-
-  # - platform: dallas
-    # address: 0x353c38f649a51b28
-    # name: "301_Heizkreis-WC-Ruecklauf"
-    # id: WC_Ruecklauf
-    # resolution: 12
-    # accuracy_decimals: 2
-    # filters:
-      # - offset: 0.0
