@@ -23,7 +23,7 @@ esp32:
   variant: ESP32
   framework:
     advanced:
-      minimum_chip_revision: "3.1"
+      minimum_chip_revision: "3.0"
       sram1_as_iram: true
 
 api:
@@ -46,7 +46,7 @@ wifi:
 
 packages:
   floor_heating_controller:
-    url: https://github.com/nliaudat/floor-heating-controller
+    url: https://github.com/nieren502/floor-heating-controller
     ref: main
     files: [config.yaml]
-    refresh: 1d
+    refresh: 0s
