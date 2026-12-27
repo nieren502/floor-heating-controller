@@ -391,7 +391,7 @@ packages:
       channel_number: 6
       id: attente1
       frendly_name: attente1
-      temperature_sensor:
+      temperature_sensor: TH05_temperature_1
       default_preset: HOME
       preset_1_name: HOME #ECO, AWAY, BOOST, COMFORT, HOME, SLEEP, ACTIVITY
       preset_1_mode: HEAT #OFF, AUTO, HEAT, COOL, HEAT, FAN_ONLY, DRY
@@ -424,7 +424,7 @@ packages:
       channel_number: 7
       id: attente2
       frendly_name: attente2
-      temperature_sensor:
+      temperature_sensor: TH05_temperature_1
       default_preset: HOME
       preset_1_name: HOME #ECO, AWAY, BOOST, COMFORT, HOME, SLEEP, ACTIVITY
       preset_1_mode: HEAT #OFF, AUTO, HEAT, COOL, HEAT, FAN_ONLY, DRY
@@ -457,7 +457,7 @@ packages:
       channel_number: 8
       id: attente3
       frendly_name: attente3
-      temperature_sensor:
+      temperature_sensor: TH05_temperature_1
       default_preset: HOME
       preset_1_name: HOME #ECO, AWAY, BOOST, COMFORT, HOME, SLEEP, ACTIVITY
       preset_1_mode: HEAT #OFF, AUTO, HEAT, COOL, HEAT, FAN_ONLY, DRY
